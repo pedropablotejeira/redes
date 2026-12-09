@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proyecto Final de Redes: RIPv2, DHCP, DNS y HTTP</title>
+<meta name="claude:search" content="Presentación de 7 diapositivas sobre un proyecto de redes de computadoras del ITSE: subneteo VLSM de 192.168.1.0/24, dos routers con RIPv2 sin auto-summary, y servidores DHCP, DNS y HTTP en Packet Tracer. Se navega con flechas del teclado, botones o deslizando. Estilo sobrio en azul marino y ámbar, con modo claro y oscuro.">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--fg:#14202e;--muted:#5a6778;--line:#d8dee6;--accent:#f5a800;--accent-fg:#1a1200;--navy:#0f2742;--code:#0f2742;--code-fg:#e6eef8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1320;--card:#142033;--fg:#e8eef6;--muted:#9aa9bb;--line:#25364b;--navy:#1d3d63;--code:#07101b;--code-fg:#dbe7f5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1320;--card:#142033;--fg:#e8eef6;--muted:#9aa9bb;--line:#25364b;--navy:#1d3d63;--code:#07101b;--code-fg:#dbe7f5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+main{flex:1;min-height:0;position:relative}
+.slide{display:none;position:absolute;inset:0;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,22px);padding:clamp(14px,3vh,36px) clamp(16px,5vw,72px);overflow:auto;max-width:1180px;margin:0 auto}
+.slide.on{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.k{color:var(--muted);font-size:clamp(12px,1.4vw,16px);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.who{background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:clamp(11px,1.3vw,15px);padding:4px 12px;border-radius:99px;white-space:nowrap}
+h1{font-size:clamp(26px,4.6vw,54px);line-height:1.12;margin:0;color:var(--fg)}
+h2{font-size:clamp(22px,3.5vw,42px);margin:0;line-height:1.15;border-left:6px solid var(--accent);padding-left:14px}
+p,li{font-size:clamp(15px,1.95vw,22px);line-height:1.45;margin:0}
+ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vh,20px)}
+.card h3{margin:0 0 8px;font-size:clamp(16px,2.2vw,24px);color:var(--fg)}
+.card p,.card li{font-size:clamp(13px,1.6vw,19px)}
+.card.hl{border-color:var(--accent);box-shadow:inset 0 4px 0 var(--accent)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:clamp(6px,1.2vh,12px) clamp(8px,1.2vw,16px);text-align:left;border-bottom:1px solid var(--line);font-size:clamp(12px,1.6vw,20px);white-space:nowrap}
+th{background:var(--navy);color:#fff}
+.ip th,.ip td{font-size:clamp(10px,1.45vw,18px)}
+.card .ips{font-size:clamp(12px,1.5vw,18px);line-height:1.6}
+pre{margin:0;background:var(--code);color:var(--code-fg);border-radius:12px;padding:clamp(12px,2vh,20px);font:clamp(13px,1.8vw,22px)/1.5 Consolas,"Courier New",monospace;overflow-x:auto}
+code{font-family:Consolas,"Courier New",monospace;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.92em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--navy);color:#fff;padding:6px 12px;border-radius:8px;font-size:clamp(12px,1.6vw,19px);font-weight:600}
+.flow i{color:var(--accent);font-style:normal;font-weight:700}
+.cover{align-items:flex-start}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{background:#f5b400;color:#1a1200;font:900 clamp(24px,4vw,44px)/1 "Arial Black",Arial,sans-serif;padding:2px 8px}
+.logo span{text-align:left;line-height:1.15;border-left:2px solid var(--muted);padding-left:10px;font:clamp(11px,1.8vw,19px)/1.15 Arial,sans-serif;color:var(--fg)}
+.ints{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;width:min(100%,680px)}
+.ints div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.ints strong{font-size:clamp(13px,1.6vw,18px)}
+.ints code{background:none;border:0;padding:0;font-size:clamp(12px,1.4vw,16px);color:var(--fg)}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:11px 24px;font-weight:700;font-size:clamp(14px,1.7vw,18px);font-family:inherit;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.cover .grid .card{padding:8px 12px}
+.cover .grid .card h3{margin:0 0 4px;font-size:clamp(14px,1.8vw,20px)}
+.cover .grid .card p{font-size:clamp(12px,1.3vw,16px)}
+.badge{background:var(--accent);color:var(--accent-fg);font-weight:700;padding:4px 12px;border-radius:6px;font-size:clamp(12px,1.5vw,18px)}
+svg{width:100%;height:auto;max-height:36vh}
+svg .b{fill:var(--card);stroke:var(--line)}
+svg .r{fill:var(--navy)}
+svg text{fill:var(--fg);font-family:inherit}
+svg .t{fill:#fff;font-weight:700}
+svg .m{fill:var(--muted)}
+svg .w{stroke:var(--accent);stroke-width:4}
+svg .l{stroke:var(--muted);stroke-width:2}
+nav{display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,32px);border-top:1px solid var(--line);background:var(--card)}
+nav button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 16px;font-size:16px;cursor:pointer}
+nav button:disabled{opacity:.35;cursor:default}
+nav button:hover:not(:disabled){border-color:var(--accent)}
+.pg{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--accent);transition:width .25s}
+#cnt{font-size:14px;color:var(--muted);min-width:46px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+
+<section class="slide on cover">
+  <div class="logo"><b>ITSE</b><span>EDUCACIÓN SUPERIOR<br>DE CICLO CORTO</span></div>
+  <span class="k">Técnico Superior en Ciberseguridad · Redes de Computadoras</span>
+  <h1>Subneteo y configuración de red con RIPv2, DHCP, DNS y servidores web</h1>
+  <p class="muted">Docente: Ing. Eduardo Delgado · Diciembre de 2026</p>
+  <span class="k">Integrantes</span>
+  <div class="ints"><div><strong>Cardozo, Miriam</strong><code>E-8-162024</code></div><div><strong>González, Isabel</strong><code>8-822-1535</code></div><div><strong>Tejeira, Pedro</strong><code>8-741-1265</code></div><div><strong>Vives, Levis</strong><code>E-8-224213</code></div></div>
+  <button class="btn" id="go" type="button">Explorar el proyecto →</button>
+  <div class="grid" style="width:100%">
+    <div class="card hl"><h3>Expositor 1</h3><p>Diseño: subneteo VLSM, topología y direccionamiento (diapositivas 2 y 3)</p></div>
+    <div class="card hl"><h3>Expositor 2</h3><p>Enrutamiento RIPv2 y servicios DHCP, DNS y HTTP (diapositivas 4 y 5)</p></div>
+    <div class="card hl"><h3>Expositor 3</h3><p>Verificación y conclusiones (diapositivas 6 y 7)</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="k">Diseño</span><span class="who">Expositor 1</span></div>
+  <h2>Subneteo con VLSM de 192.168.1.0/24</h2>
+  <div class="tw"><table class="ip">
+    <tr><th>Subred</th><th>Red</th><th>Máscara</th><th>Hosts útiles</th><th>Broadcast</th><th>Uso</th></tr>
+    <tr><td>1</td><td>192.168.1.0/27</td><td>255.255.255.224</td><td>192.168.1.1 –<br>192.168.1.30</td><td>192.168.1.31</td><td>LAN1</td></tr>
+    <tr><td>2</td><td>192.168.1.32/27</td><td>255.255.255.224</td><td>192.168.1.33 –<br>192.168.1.62</td><td>192.168.1.63</td><td>LAN2</td></tr>
+    <tr><td>3</td><td>192.168.1.64/30</td><td>255.255.255.252</td><td>192.168.1.65 –<br>192.168.1.66</td><td>192.168.1.67</td><td>WAN</td></tr>
+  </table></div>
+  <ul>
+    <li><b>LANs:</b> se prestaron 3 bits, máscara /27 y 2⁵ − 2 = 30 hosts: router, servidores y PCs con margen de crecimiento.</li>
+    <li><b>WAN:</b> solo requiere 2 direcciones, así que /30 (2² − 2 = 2) y no se desperdician IPs.</li>
+    <li>Las subredes no se solapan y queda libre de <b>192.168.1.68 a 192.168.1.255</b> para ampliar.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="k">Diseño</span><span class="who">Expositor 1</span></div>
+  <h2>Topología y direccionamiento</h2>
+  <svg viewBox="0 0 760 190" role="img" aria-label="Topología: LAN1, Router1, enlace WAN serial, Router2 y LAN2">
+    <rect class="b" x="6" y="30" width="210" height="130" rx="12"/>
+    <text x="111" y="62" text-anchor="middle" font-size="17" font-weight="700">LAN1</text>
+    <text x="111" y="86" text-anchor="middle" font-size="13" class="m">192.168.1.0/27</text>
+    <text x="111" y="114" text-anchor="middle" font-size="13">Switch · PCs</text>
+    <text x="111" y="134" text-anchor="middle" font-size="13">DNS-DHCP1 · WEB1</text>
+    <line class="l" x1="216" y1="95" x2="256" y2="95"/>
+    <rect class="r" x="256" y="62" width="92" height="66" rx="10"/>
+    <text class="t" x="302" y="92" text-anchor="middle" font-size="16">Router1</text>
+    <text class="t" x="302" y="112" text-anchor="middle" font-size="12">ISR4331</text>
+    <line class="w" x1="348" y1="95" x2="412" y2="95"/>
+    <text x="380" y="78" text-anchor="middle" font-size="12" class="m">WAN serial</text>
+    <text x="380" y="124" text-anchor="middle" font-size="12" class="m">192.168.1.64/30</text>
+    <rect class="r" x="412" y="62" width="92" height="66" rx="10"/>
+    <text class="t" x="458" y="92" text-anchor="middle" font-size="16">Router2</text>
+    <text class="t" x="458" y="112" text-anchor="middle" font-size="12">ISR4321</text>
+    <line class="l" x1="504" y1="95" x2="544" y2="95"/>
+    <rect class="b" x="544" y="30" width="210" height="130" rx="12"/>
+    <text x="649" y="62" text-anchor="middle" font-size="17" font-weight="700">LAN2</text>
+    <text x="649" y="86" text-anchor="middle" font-size="13" class="m">192.168.1.32/27</text>
+    <text x="649" y="114" text-anchor="middle" font-size="13">Switch · PCs</text>
+    <text x="649" y="134" text-anchor="middle" font-size="13">DNS2 · DHCP2 · WEB2</text>
+  </svg>
+  <div class="grid">
+    <div class="card"><h3>Routers</h3><p class="ips">R1 Gig0/0/0: <code>192.168.1.1</code><br>R1 Serial0/1/0: <code>192.168.1.65</code><br>R2 Gig0/0/0: <code>192.168.1.33</code><br>R2 Serial0/1/0: <code>192.168.1.66</code></p></div>
+    <div class="card"><h3>LAN1</h3><p class="ips">DNS-DHCP1: <code>192.168.1.2</code><br>WEB1: <code>192.168.1.3</code><br>Pool DHCP:<br><code>192.168.1.11</code> – <code>192.168.1.30</code></p></div>
+    <div class="card"><h3>LAN2</h3><p class="ips">DNS2: <code>192.168.1.34</code><br>DHCP2: <code>192.168.1.35</code><br>WEB2: <code>192.168.1.36</code><br>Pool DHCP:<br><code>192.168.1.43</code> – <code>192.168.1.62</code></p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="k">Enrutamiento</span><span class="who">Expositor 2</span></div>
+  <h2>RIPv2 en ambos routers</h2>
+<pre>router rip
+ version 2
+ no auto-summary
+ network 192.168.1.0
+ passive-interface GigabitEthernet0/0/0</pre>
+  <div class="grid">
+    <div class="card hl"><h3>¿Por qué no auto-summary?</h3><p>Las tres subredes pertenecen a 192.168.1.0/24. Con el resumen automático, cada router anunciaría el /24 completo y no aprendería la LAN del otro.</p></div>
+    <div class="card"><h3>RIPv2</h3><p>Envía la máscara en sus actualizaciones, por eso soporta VLSM (/27 y /30). RIPv1 no.</p></div>
+    <div class="card"><h3>passive-interface</h3><p>La LAN no recibe actualizaciones RIP: menos tráfico y más control.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="k">Servicios</span><span class="who">Expositor 2</span></div>
+  <h2>DHCP, DNS y HTTP</h2>
+  <div class="grid">
+    <div class="card"><h3>DHCP</h3><ul><li class="ips"><b>LAN1</b><br>Pool: 192.168.1.11 – 192.168.1.30<br>Gateway: 192.168.1.1<br>DNS: 192.168.1.2</li><li class="ips"><b>LAN2</b><br>Pool: 192.168.1.43 – 192.168.1.62<br>Gateway: 192.168.1.33<br>DNS: 192.168.1.34</li></ul></div>
+    <div class="card"><h3>DNS</h3><ul><li><code>web1.itse.local</code> → 192.168.1.3</li><li><code>web2.itse.local</code> → 192.168.1.36</li></ul></div>
+    <div class="card"><h3>HTTP</h3><ul><li>web1: página personalizada</li><li>web2: página predeterminada</li><li>Acceso por <code>https://</code></li></ul></div>
+  </div>
+  <p class="muted">Así llega un clic a la otra LAN:</p>
+  <div class="flow"><span>DHCP: IP, gateway, DNS</span><i>→</i><span>DNS: nombre a IP</span><i>→</i><span>Gateway</span><i>→</i><span>RIPv2: ruta</span><i>→</i><span>HTTP: página</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="k">Verificación</span><span class="who">Expositor 3</span></div>
+  <h2>Pruebas realizadas</h2>
+  <div class="grid">
+    <div class="card hl"><h3>Tabla de rutas</h3>
+<pre style="font-size:clamp(11px,1.4vw,17px)">R1: R 192.168.1.32/27
+ [120/1] via 192.168.1.66
+R2: R 192.168.1.0/27
+ [120/1] via 192.168.1.65</pre></div>
+    <div class="card"><h3>DHCP en clientes</h3><ul><li>PC1 (LAN1): 192.168.1.13, servidor DHCP 192.168.1.2</li><li>PC3 (LAN2): 192.168.1.44, servidor DHCP 192.168.1.35</li></ul></div>
+    <div class="card"><h3>Conectividad</h3><ul><li>Ping entre LANs con TTL=126: pasa por los dos routers</li><li>Páginas web accesibles por nombre desde ambas LANs</li></ul></div>
+  </div>
+  <p class="muted">Comandos usados: <code>show ip interface brief</code> · <code>show ip route</code> · <code>show ip protocols</code> · <code>ping</code></p>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="k">Cierre</span><span class="who">Expositor 3</span></div>
+  <h2>Conclusiones</h2>
+  <ul>
+    <li><b>VLSM</b> ajustó cada subred a su necesidad: /27 para las LANs y /30 para la WAN.</li>
+    <li><b>RIPv2 sin auto-summary</b> permitió que cada router aprendiera la LAN remota con su máscara exacta.</li>
+    <li><b>DHCP, DNS y HTTP</b> completaron la comunicación: configuración automática, nombres y páginas web.</li>
+    <li>La red quedó funcional de extremo a extremo, comprobada con rutas, ping y acceso web.</li>
+  </ul>
+  <h1 style="margin-top:clamp(8px,2vh,24px)">¿Preguntas?</h1>
+</section>
+
+</main>
+<nav>
+  <button id="prev" aria-label="Anterior">←</button>
+  <div class="pg"><div id="bar"></div></div>
+  <span id="cnt">1 / 7</span>
+  <button id="fs" aria-label="Pantalla completa">⛶</button>
+  <button id="next" aria-label="Siguiente">→</button>
+</nav>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.slide')),i=0;
+var bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+function go(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+  S[i].scrollTop=0;
+  bar.style.width=((i+1)/S.length*100)+'%';
+  cnt.textContent=(i+1)+' / '+S.length;
+  pv.disabled=i===0;nx.disabled=i===S.length-1;
+}
+pv.onclick=function(){go(i-1)};
+nx.onclick=function(){go(i+1)};
+document.getElementById('go').onclick=function(){go(1)};
+document.getElementById('fs').onclick=function(){
+  try{ if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen()} }catch(e){}
+};
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(i+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(i-1)}
+  else if(k==='Home'){go(0)}
+  else if(k==='End'){go(S.length-1)}
+  else if(k==='f'||k==='F'){document.getElementById('fs').click()}
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(x0===null)return;
+  var d=e.changedTouches[0].clientX-x0;x0=null;
+  if(Math.abs(d)>60){go(d<0?i+1:i-1)}
+},{passive:true});
+go(0);
+})();
+</script>
+</body>
+</html>
