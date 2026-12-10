@@ -27,7 +27,7 @@ ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vh,20px)}
 .card h3{margin:0 0 8px;font-size:clamp(16px,2.2vw,24px);color:var(--fg)}
 .card p,.card li{font-size:clamp(13px,1.6vw,19px)}
-.card.hl{border-color:var(--accent);box-shadow:inset 0 4px 0 var(--accent)}
+.card,.card.hl{border-color:var(--accent);box-shadow:inset 0 4px 0 var(--accent)}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
 th,td{padding:clamp(6px,1.2vh,12px) clamp(8px,1.2vw,16px);text-align:left;border-bottom:1px solid var(--line);font-size:clamp(12px,1.6vw,20px);white-space:nowrap}
@@ -44,7 +44,7 @@ code{font-family:Consolas,"Courier New",monospace;background:var(--card);border:
 .logo b{background:#f5b400;color:#1a1200;font:900 clamp(24px,4vw,44px)/1 "Arial Black",Arial,sans-serif;padding:2px 8px}
 .logo span{text-align:left;line-height:1.15;border-left:2px solid var(--muted);padding-left:10px;font:clamp(11px,1.8vw,19px)/1.15 Arial,sans-serif;color:var(--fg)}
 .ints{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;width:min(100%,680px)}
-.ints div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.ints div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--accent);box-shadow:inset 0 3px 0 var(--accent);border-radius:10px;padding:8px 12px}
 .ints strong{font-size:clamp(13px,1.6vw,18px)}
 .ints code{background:none;border:0;padding:0;font-size:clamp(12px,1.4vw,16px);color:var(--fg)}
 .btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:11px 24px;font-weight:700;font-size:clamp(14px,1.7vw,18px);font-family:inherit;cursor:pointer}
@@ -118,8 +118,8 @@ nav button:hover:not(:disabled){border-color:var(--accent)}
     <text class="t" x="302" y="92" text-anchor="middle" font-size="16">Router1</text>
     <text class="t" x="302" y="112" text-anchor="middle" font-size="12">ISR4331</text>
     <line class="w" x1="348" y1="95" x2="412" y2="95"/>
-    <text x="380" y="78" text-anchor="middle" font-size="12" class="m">WAN serial</text>
-    <text x="380" y="124" text-anchor="middle" font-size="12" class="m">192.168.1.64/30</text>
+    <text x="380" y="54" text-anchor="middle" font-size="12" class="m">WAN serial</text>
+	<text x="380" y="150" text-anchor="middle" font-size="12" class="m">192.168.1.64/30</text>
     <rect class="r" x="412" y="62" width="92" height="66" rx="10"/>
     <text class="t" x="458" y="92" text-anchor="middle" font-size="16">Router2</text>
     <text class="t" x="458" y="112" text-anchor="middle" font-size="12">ISR4321</text>
@@ -160,7 +160,7 @@ nav button:hover:not(:disabled){border-color:var(--accent)}
     <div class="card"><h3>DNS</h3><ul><li><code>web1.itse.local</code> → 192.168.1.3</li><li><code>web2.itse.local</code> → 192.168.1.36</li></ul></div>
     <div class="card"><h3>HTTP</h3><ul><li>web1: página personalizada</li><li>web2: página predeterminada</li><li>Acceso por <code>https://</code></li></ul></div>
   </div>
-  <p class="muted">Así se llega a la página WEB desde la otra LAN:</p>
+  <p class="muted">Así llega un clic a la otra LAN:</p>
   <div class="flow"><span>DHCP: IP, gateway, DNS</span><i>→</i><span>DNS: nombre a IP</span><i>→</i><span>Gateway</span><i>→</i><span>RIPv2: ruta</span><i>→</i><span>HTTP: página</span></div>
 </section>
 
@@ -188,7 +188,7 @@ R2: R 192.168.1.0/27
     <li><b>DHCP, DNS y HTTP</b> completaron la comunicación: configuración automática, nombres y páginas web.</li>
     <li>La red quedó funcional de extremo a extremo, comprobada con rutas, ping y acceso web.</li>
   </ul>
-  <h1 style="margin-top:clamp(8px,2vh,24px)">MUCHAS GRACIAS</h1>
+  <h1 style="margin-top:clamp(8px,2vh,24px)">¿Preguntas?</h1>
 </section>
 
 </main>
